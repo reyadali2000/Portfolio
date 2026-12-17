@@ -1,5 +1,6 @@
 import React from "react";
 import { CosmicBackground } from "@/components/CosmicBackground";
+import { ScrollPaperPlane } from "@/components/ScrollPaperPlane";
 import { CursorAura, ScrollProgressBar, ScrollReveal } from "@/components/LiveEffects";
 import { Navbar } from "@/components/Navbar";
 import { HeroSection } from "@/components/HeroSection";
@@ -14,9 +15,10 @@ export default function HomePage() {
     <div className="relative min-h-screen">
       <ScrollProgressBar />
       <CosmicBackground />
+      <ScrollPaperPlane />
       <CursorAura />
       <Navbar />
-      <main>
+      <main className="relative z-10">
         <HeroSection />
         <ScrollReveal>
           <SkillsSection />
