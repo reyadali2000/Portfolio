@@ -1,0 +1,229 @@
+@import "tailwindcss";
+
+:root,
+html.dark {
+  --background: #0a0a0d;
+  --foreground: #fafafa;
+  --card: #121216;
+  --card-foreground: #fafafa;
+  --muted: #1b1b21;
+  --muted-foreground: #a1a1aa;
+  --border: #27272e;
+  --primary: #d97724;
+  --primary-soft: rgba(217, 119, 36, 0.14);
+  --primary-glow: rgba(217, 119, 36, 0.28);
+  --primary-foreground: #ffffff;
+  --beam-color: rgba(217, 119, 36, 0.16);
+  --beam-secondary: rgba(255, 255, 255, 0.04);
+  --particle-color: rgba(255, 255, 255, 0.35);
+  --glass-bg: rgba(18, 18, 22, 0.72);
+  --code-bg: #0f1015;
+}
+
+html.light {
+  --background: #f6f8fb;
+  --foreground: #0f172a;
+  --card: #ffffff;
+  --card-foreground: #0f172a;
+  --muted: #eef2f7;
+  --muted-foreground: #475569;
+  --border: #d7dfea;
+  --primary: #0694db;
+  --primary-soft: rgba(6, 148, 219, 0.11);
+  --primary-glow: rgba(6, 148, 219, 0.24);
+  --primary-foreground: #ffffff;
+  --beam-color: rgba(6, 148, 219, 0.14);
+  --beam-secondary: rgba(15, 23, 42, 0.03);
+  --particle-color: rgba(6, 148, 219, 0.35);
+  --glass-bg: rgba(255, 255, 255, 0.8);
+  --code-bg: #0f172a;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-border: var(--border);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --font-sans: var(--font-cairo), system-ui, -apple-system, sans-serif;
+  --font-display-en: var(--font-pacifico), cursive;
+  --font-display-ar: var(--font-aref-ruqaa), serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, monospace;
+}
+
+html {
+  scroll-behavior: smooth;
+  overflow-x: clip;
+}
+
+body {
+  background-color: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-cairo), system-ui, -apple-system, sans-serif;
+  overflow-x: clip;
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+
+/* Marquee animations */
+@keyframes marquee-scroll-ltr {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@keyframes marquee-scroll-rtl {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(50%, 0, 0);
+  }
+}
+
+@keyframes marquee-scroll-reverse-ltr {
+  0% {
+    transform: translate3d(-50%, 0, 0);
+  }
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes marquee-scroll-reverse-rtl {
+  0% {
+    transform: translate3d(50%, 0, 0);
+  }
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  will-change: transform;
+  animation: marquee-scroll-ltr 34s linear infinite;
+}
+
+.marquee-track-reverse {
+  display: flex;
+  width: max-content;
+  will-change: transform;
+  animation: marquee-scroll-reverse-ltr 38s linear infinite;
+}
+
+[dir="rtl"] .marquee-track {
+  animation-name: marquee-scroll-rtl;
+}
+
+[dir="rtl"] .marquee-track-reverse {
+  animation-name: marquee-scroll-reverse-rtl;
+}
+
+.marquee-container:hover .marquee-track,
+.marquee-container:hover .marquee-track-reverse {
+  animation-play-state: paused;
+}
+
+.project-row-marquee {
+  display: flex;
+  width: max-content;
+  will-change: transform;
+  animation: marquee-scroll-ltr 14s linear infinite;
+}
+
+[dir="rtl"] .project-row-marquee {
+  animation-name: marquee-scroll-rtl;
+}
+
+/* Cosmic particle float */
+@keyframes particle-drift {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+    opacity: 0.25;
+  }
+  50% {
+    transform: translate3d(8px, -18px, 0);
+    opacity: 0.7;
+  }
+}
+
+.particle-dot {
+  animation: particle-drift var(--duration, 8s) ease-in-out infinite;
+  animation-delay: var(--delay, 0s);
+}
+
+/* Contact ambient ring */
+@keyframes halo-rotate {
+  0% {
+    transform: rotate(0deg) scale(1);
+  }
+  50% {
+    transform: rotate(180deg) scale(1.04);
+  }
+  100% {
+    transform: rotate(360deg) scale(1);
+  }
+}
+
+.ambient-halo {
+  animation: halo-rotate 18s linear infinite;
+}
+
+@keyframes pt3d-image-in {
+  0% {
+    opacity: 0;
+    transform: scale(1.03);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.pt3d-image-enter {
+  animation: pt3d-image-in 0.42s ease both;
+}
+
+@keyframes cursor-blink {
+  0%,
+  49% {
+    opacity: 1;
+  }
+  50%,
+  100% {
+    opacity: 0;
+  }
+}
+
+.terminal-cursor {
+  animation: cursor-blink 1s step-end infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .marquee-track,
+  .marquee-track-reverse,
+  .project-row-marquee,
+  .particle-dot,
+  .ambient-halo,
+  .pt3d-image-enter,
+  .terminal-cursor {
+    animation: none;
+  }
+}
